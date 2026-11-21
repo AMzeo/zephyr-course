@@ -21,8 +21,24 @@ static int increment_count(const struct device *dev)
     return data->operation_count;
 }
 
+static int set_count(const struct device *dev, int value)
+{
+    struct our_custom_data *data = dev->data;
+
+    if (value < 0 || value > 100) {
+        return -EINVAL;
+    }
+
+    data->operation_count = value;
+
+    LOG_INF("Operation count set to: %d", data->operation_count);
+
+    return data->operation_count;
+}
+
 static const struct our_custom_api custom_api = {
     .increment_count = increment_count,
+    .set_count = set_count,
 };
 
 static int custom_init(const struct device *dev)
