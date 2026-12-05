@@ -18,6 +18,11 @@ config LED_SLEEP_5000
 
 endchoice
 
+config LED_SLEEP_TIME_MS
+    int
+    default 1000 if LED_SLEEP_1000
+    default 5000 if LED_SLEEP_5000
+
 menuconfig LED_ADVANCED
     bool "Advanced LED settings"
     default n
@@ -33,26 +38,21 @@ config LED_BRIGHTNESS
 
 config LED_FADE_DURATION
     int "Fade duration (ms)"
-    range 0 10000
+    range 0 5000
     default 500
 
-menuconfig LED_EXPERT
-    bool "Expert settings"
-    default n
-    help
-      Enable expert LED configuration options.
+menu "Expert settings"
+    visible if LED_ADVANCED
 
-if LED_EXPERT
-
-config LED_EXPERT_DIAGNOSTICS
-    bool "Enable diagnostics"
+config LED_DEBUG
+    bool "LED debugging"
     default n
 
-config LED_EXPERT_FORCE
-    bool "Force LED update"
+config LED_CUSTOM_BLINK
+    bool "Custom blink pattern"
     default n
 
-endif # LED_EXPERT
+endmenu
 
 endif # LED_ADVANCED
 
